@@ -18453,7 +18453,14 @@
           }
 
           // ── Still 401 after retry → force re-login ───────────────────────
-          if (res.status === 401) {
+          // Only treat this as a session expiry when the caller actually had
+          // a token-based session to begin with (retry !== false). Calls like
+          // login()/logout()/forgot-password use { retry: false } precisely
+          // because a 401 there just means "credentials rejected" (wrong
+          // password, locked account, ...) — not an expired session — so they
+          // must fall through and surface the backend's real error message
+          // instead of being clobbered by a generic "session expired" toast.
+          if (res.status === 401 && retry) {
             log("Still 401 after retry — forcing re-login.");
             token.clear();
             _hardResetToLogin(

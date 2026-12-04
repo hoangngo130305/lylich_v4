@@ -29,6 +29,17 @@ from .permissions import IsOfficer, IsAdmin, IsOfficerOrApplicant, IsSuperAdmin,
 from apps.auditlogs.utils import log_activity
 
 
+def _login_error_message(e):
+    """Extract a clean user-facing string from a DRF ValidationError raised
+    as serializers.ValidationError({'detail': '...'}) — str(e) on the raw
+    exception returns a Python dict/ErrorDetail repr instead of the message."""
+    detail = getattr(e, 'detail', None)
+    if isinstance(detail, dict) and 'detail' in detail:
+        inner = detail['detail']
+        return str(inner[0]) if isinstance(inner, list) else str(inner)
+    return str(e)
+
+
 class LoginView(TokenObtainPairView):
     serializer_class = CustomTokenObtainPairSerializer
     permission_classes = [permissions.AllowAny]
@@ -39,7 +50,7 @@ class LoginView(TokenObtainPairView):
             serializer.is_valid(raise_exception=True)
         except Exception as e:
             return Response(
-                {'success': False, 'error': str(e)},
+                {'success': False, 'error': _login_error_message(e)},
                 status=status.HTTP_401_UNAUTHORIZED
             )
         data = serializer.validated_data
@@ -436,7 +447,7 @@ class SuperAdminLoginView(TokenObtainPairView):
         try:
             serializer.is_valid(raise_exception=True)
         except Exception as e:
-            return Response({'success': False, 'error': str(e)}, status=status.HTTP_401_UNAUTHORIZED)
+            return Response({'success': False, 'error': _login_error_message(e)}, status=status.HTTP_401_UNAUTHORIZED)
         return Response({'success': True, 'data': serializer.validated_data}, status=status.HTTP_200_OK)
 
 
