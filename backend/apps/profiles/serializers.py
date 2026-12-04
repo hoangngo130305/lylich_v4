@@ -122,11 +122,13 @@ class ProfileDetailSerializer(serializers.ModelSerializer):
 
 class ProfileReviewSerializer(serializers.ModelSerializer):
     reviewer_name = serializers.CharField(source='reviewer.full_name', read_only=True)
+    profile_id    = serializers.IntegerField(source='profile.id', read_only=True)
+    profile_name  = serializers.CharField(source='profile.full_name', read_only=True)
 
     class Meta:
         model = ProfileReview
         fields = ['id', 'action', 'from_status', 'to_status', 'comment',
-                  'reviewer_id', 'reviewer_name', 'created_at']
+                  'reviewer_id', 'reviewer_name', 'profile_id', 'profile_name', 'created_at']
         read_only_fields = ['id', 'from_status', 'to_status', 'reviewer_id', 'created_at']
 
 
