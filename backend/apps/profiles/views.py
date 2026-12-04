@@ -73,7 +73,7 @@ class ProfileListView(generics.ListCreateAPIView):
         # Minimal defaults for quick draft creation from officer/admin UI.
         payload['full_name'] = _clean_text(payload.get('full_name'))
         if not payload.get('full_name'):
-            payload['full_name'] = f'Hồ sơ mới {timezone.now().strftime("%d/%m/%Y %H:%M")}'
+            payload['full_name'] = f'Hồ sơ mới {timezone.localtime(timezone.now()).strftime("%d/%m/%Y %H:%M")}'
 
         payload['gender'] = _clean_text(payload.get('gender'))
         if payload.get('gender') not in {Profile.Gender.MALE, Profile.Gender.FEMALE, Profile.Gender.OTHER}:

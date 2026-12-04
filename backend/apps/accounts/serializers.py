@@ -188,7 +188,7 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
         if user.status == User.Status.LOCKED:
             if user.locked_until and user.locked_until > timezone.now():
                 raise serializers.ValidationError({
-                    'detail': f'Tài khoản bị khóa đến {user.locked_until.strftime("%H:%M %d/%m/%Y")}.'
+                    'detail': f'Tài khoản bị khóa đến {timezone.localtime(user.locked_until).strftime("%H:%M %d/%m/%Y")}.'
                 })
             else:
                 user.status = User.Status.ACTIVE

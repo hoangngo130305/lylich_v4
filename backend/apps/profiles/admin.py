@@ -2,6 +2,7 @@ from django.contrib import admin
 from django.db.models import DateField
 from django.forms.widgets import DateInput
 from django.http import HttpResponse
+from django.utils import timezone
 from unfold.admin import ModelAdmin, TabularInline
 from .models import Profile, ProfileReview, CommitteeComment, ProfileOfficerAssignment
 import zipfile
@@ -99,7 +100,7 @@ class ProfileAdmin(ModelAdmin):
     def submitted_date_display(self, obj):
         if obj.submitted_at:
             try:
-                return obj.submitted_at.strftime('%d/%m/%Y %H:%M')
+                return timezone.localtime(obj.submitted_at).strftime('%d/%m/%Y %H:%M')
             except (ValueError, TypeError, AttributeError):
                 return '—'
         return '—'
@@ -182,7 +183,7 @@ class ProfileReviewAdmin(ModelAdmin):
     def review_date_display(self, obj):
         if obj.created_at:
             try:
-                return obj.created_at.strftime('%d/%m/%Y %H:%M')
+                return timezone.localtime(obj.created_at).strftime('%d/%m/%Y %H:%M')
             except (ValueError, TypeError, AttributeError):
                 return '—'
         return '—'

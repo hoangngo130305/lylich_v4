@@ -10,6 +10,7 @@ from django.template.response import TemplateResponse
 from django.urls import path, reverse
 import secrets
 import string
+from django.utils import timezone
 from django.utils.html import format_html
 from unfold.admin import ModelAdmin, StackedInline
 from unfold.widgets import UnfoldAdminPasswordInput
@@ -42,7 +43,7 @@ class RoleAdmin(ModelAdmin):
     def created_date_display(self, obj):
         if obj.created_at:
             try:
-                return obj.created_at.strftime('%d/%m/%Y %H:%M')
+                return timezone.localtime(obj.created_at).strftime('%d/%m/%Y %H:%M')
             except (ValueError, TypeError, AttributeError):
                 return '—'
         return '—'
@@ -58,7 +59,7 @@ class UserAdmin(ModelAdmin, BaseUserAdmin):
     def user_created_date_display(self, obj):
         if obj.created_at:
             try:
-                return obj.created_at.strftime('%d/%m/%Y %H:%M')
+                return timezone.localtime(obj.created_at).strftime('%d/%m/%Y %H:%M')
             except (ValueError, TypeError, AttributeError):
                 return '—'
         return '—'
@@ -312,7 +313,7 @@ class LoginHistoryAdmin(ModelAdmin):
     def login_date_display(self, obj):
         if obj.created_at:
             try:
-                return obj.created_at.strftime('%d/%m/%Y %H:%M')
+                return timezone.localtime(obj.created_at).strftime('%d/%m/%Y %H:%M')
             except (ValueError, TypeError, AttributeError):
                 return '—'
         return '—'
@@ -335,7 +336,7 @@ class AccountRequestAdmin(ModelAdmin):
     def request_date_display(self, obj):
         if obj.created_at:
             try:
-                return obj.created_at.strftime('%d/%m/%Y %H:%M')
+                return timezone.localtime(obj.created_at).strftime('%d/%m/%Y %H:%M')
             except (ValueError, TypeError, AttributeError):
                 return '—'
         return '—'

@@ -166,7 +166,7 @@ def export_profiles_excel(request):
             u.chi_bo or '', u.dang_bo or '',
             'Hoạt động' if u.status == 'active' else 'Bị khoá',
             status_labels.get(profile.status, '—') if profile else 'Chưa có hồ sơ',
-            u.created_at.strftime('%d/%m/%Y') if u.created_at else '',
+            timezone.localtime(u.created_at).strftime('%d/%m/%Y') if u.created_at else '',
         ])
 
     buf     = io.BytesIO()
